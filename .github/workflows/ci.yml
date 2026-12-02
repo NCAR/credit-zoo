@@ -56,6 +56,9 @@ jobs:
           pip install uv
           uv pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu --system
           uv pip install ".[develop]" --system
+      - name: Check optional spectral dependencies import
+        run: |
+          python -c "import torch, torch_harmonics, segmentation_models_pytorch as smp; print('torch', torch.__version__, '| torch-harmonics', torch_harmonics.__version__, '| smp', smp.__version__)"
       - name: Run tests
         run: |
           pytest -v tests/test_model_zoo.py
