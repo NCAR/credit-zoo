@@ -18,8 +18,10 @@ dependencies = [
     "timm",
     "torch_geometric",
     # 0.9.0/0.9.1 declare torch>=2.6 but load extensions built for an older torch, so they
-    # install on newer torch and then fail to import (same constraint as miles-credit[spectral]).
-    "torch-harmonics>=0.8.1,!=0.9.0,!=0.9.1",
+    # install on newer torch and then fail to import. 0.8.0 (source only, built against the
+    # installed torch) is the fallback where no 0.9.x wheel matches; 0.8.1 was yanked.
+    # Same constraint as miles-credit[spectral].
+    "torch-harmonics>=0.8,!=0.9.0,!=0.9.1",
     "segmentation-models-pytorch",
     "healpy",
 ]
