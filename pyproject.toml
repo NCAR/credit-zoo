@@ -17,7 +17,9 @@ dependencies = [
     "einops",
     "timm",
     "torch_geometric",
-    "torch-harmonics>=0.8",
+    # 0.9.0/0.9.1 declare torch>=2.6 but load extensions built for an older torch, so they
+    # install on newer torch and then fail to import (same constraint as miles-credit[spectral]).
+    "torch-harmonics>=0.8.1,!=0.9.0,!=0.9.1",
     "segmentation-models-pytorch",
     "healpy",
 ]
